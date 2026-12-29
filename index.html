@@ -50,7 +50,61 @@
     h3 { font-size: 1.25rem; }
     p { max-width: 65ch; }
     .lead { color: #485a55; font-size: 1.12rem; }
-    #projects > :first-child { margin-top: 0; }
+    #projects { scroll-margin-top: .5rem; display: grid; gap: 1.25rem; }
+    .project {
+      background: white; border: 1px solid #d6e2da; border-radius: 14px;
+      padding: clamp(1.25rem, 2.4vw, 2rem);
+    }
+    .project {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "intro preview" "details preview";
+      gap: 1rem 3.5%; align-content: center;
+      font-size: .95rem; line-height: 1.55;
+    }
+    .project:first-of-type { border-color: #accbbd; }
+    .project.reverse { grid-template-areas: "preview intro" "preview details"; }
+    .project-intro { grid-area: intro; }
+    .project .eyebrow { font-size: .73rem; letter-spacing: .085em; }
+    .project h3 { font-size: clamp(1.55rem, 3vw, 1.95rem); letter-spacing: -.035em; }
+    .project-title { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; margin-top: .55rem; }
+    .project-title span {
+      font-size: .78rem; font-weight: 600; color: #236252; background: #eef5f0;
+      padding: .18rem .55rem; border-radius: 6px;
+    }
+    #projects p { color: #485a55; margin: .6rem 0 0; }
+    .project-details { grid-area: details; }
+    .features { padding-left: 1.1rem; margin: 0; }
+    .features li + li { margin-top: .3rem; }
+    .features li::marker { color: #236252; }
+    .project .skill-chips { gap: .35rem; font-size: .8125rem; }
+    .project .skill-chips li { padding: .15rem .5rem; border-radius: 6px; }
+    .project figure { grid-area: preview; margin: 0; align-self: center; }
+    .project figure a { display: block; border-radius: 9px; }
+    .project img {
+      display: block; width: 100%; height: auto; border: 1px solid #d6e2da;
+      border-radius: 9px; transition: border-color .18s;
+    }
+    .project figure a:hover img { border-color: #236252; }
+    .project figcaption { margin-top: .55rem; color: #485a55; font-size: .85rem; }
+    .metrics {
+      display: flex; flex-wrap: wrap; gap: .65rem; justify-content: space-between;
+      margin: 1rem 0 0; border-top: 1px solid #dde4df; padding-top: .8rem;
+      font-size: .8rem; color: #485a55;
+    }
+    .metrics strong { display: block; font-size: 1.2rem; color: #194b3e; }
+    #projects .actions { margin-top: 1.1rem; }
+    #projects .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 44px; font-size: .9rem; transition: background-color .18s;
+    }
+    @media (max-width: 880px) {
+      .project, .project.reverse { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "preview" "details"; }
+    }
+    @media (max-width: 480px) {
+      .project { padding: 1rem; }
+      #projects .button { width: 100%; }
+      .metrics { display: grid; grid-template-columns: repeat(3, 1fr); }
+    }
     .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
     .button {
       display: inline-block; padding: .55rem 1rem; border-radius: 8px;
@@ -61,44 +115,85 @@
     .button.secondary { background: transparent; color: #194b3e; }
     .button.secondary:hover { background: #dfece4; }
     a:focus-visible { outline: 3px solid #a45419; outline-offset: 4px; }
-    .flow {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .65rem; padding: 0; list-style: none; margin-block: 1.4rem;
-    }
-    .flow li { padding: .8rem; background: #eef5f0; border-radius: 9px; }
-    .flow strong { display: block; color: #236252; }
     .section { padding-block: 2.5rem; border-bottom: 1px solid #dde4df; }
     footer { padding-block: 1.5rem; color: #485a55; font-size: .9rem; }
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem; margin-top: 1.25rem;
-    }
-    .skill-card h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; }
-    .skill-card svg {
-      width: 22px; height: 22px; fill: none; stroke: #236252;
-      stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .skill-feature {
-      grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto;
-      align-items: center; gap: 1.25rem; padding: clamp(1rem, 2.5vw, 1.75rem);
-      background: white; border: 1px solid #cbdcd3; border-radius: 14px;
-    }
-    .skill-feature h3 { font-size: 1.5rem; letter-spacing: -.025em; }
-    .skill-chips, .request-steps {
+    .skill-chips {
       display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0;
       margin: .9rem 0 0; font-size: .875rem; color: #194b3e; font-weight: 600;
     }
     .skill-chips li {
       padding: .2rem .65rem; border-radius: 2rem; border: 1px solid #cbdcd3; background: #fafbf9;
     }
-    .skill-feature figure { margin: 0; padding-left: 1.5rem; border-left: 1px solid #cbdcd3; }
-    .request-steps li { display: flex; align-items: center; gap: .45rem; }
-    .request-steps span { background: #eef5f0; border-radius: 6px; padding: .35rem .65rem; }
-    .request-steps li + li::before { content: "→"; color: #236252; font-size: 1.1rem; }
-    .skill-feature figcaption, .other-languages { font-size: .9rem; color: #485a55; margin: .75rem 0 0; }
-    @media (max-width: 960px) {
-      .skill-feature { grid-template-columns: 1fr; }
-      .skill-feature figure { padding: 1rem 0 0; border: 0; border-top: 1px solid #cbdcd3; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem; margin-top: 1.25rem;
+    }
+    .skill-card {
+      grid-column: span 2; background: white; border: 1px solid #d4e2da;
+      border-radius: 14px; padding: clamp(1rem, 2vw, 1.4rem);
+      font-size: .925rem; line-height: 1.55; color: #485a55;
+    }
+    .skill-card h3 {
+      display: flex; gap: .65rem; align-items: center; color: #192322;
+      font-size: 1.07rem; letter-spacing: -.02em; line-height: 1.25;
+    }
+    .skill-card :is(img, svg) { width: 28px; height: 28px; flex: none; }
+    .skill-card svg { stroke: #236252; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+    .skill-card p { margin: .65rem 0 0; }
+    .skill-card strong { color: #194b3e; font-weight: 650; }
+    .skill-card .tools {
+      display: flex; align-items: center; gap: .55rem; color: #194b3e;
+      font-weight: 600; font-size: .88rem;
+    }
+    .tools img { width: 19px; height: 19px; }
+    .skill-primary {
+      grid-column: span 4; grid-row: span 2; border-color: #a9cbbd;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+    }
+    .skill-primary h3 { font-size: 1.55rem; }
+    .skill-primary h3 img { width: 40px; height: 40px; }
+    .skill-support { grid-column: span 3; }
+    .architecture {
+      margin: 0; background: #f3f8f5; border-radius: 10px; padding: 1rem;
+      color: #194b3e; font-size: .84rem; font-weight: 600;
+    }
+    .architecture figcaption { margin-bottom: .75rem; }
+    .architecture ol {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem; list-style: none; margin: 0; padding: 0;
+    }
+    .architecture li {
+      position: relative; text-align: center; background: white;
+      border: 1px solid #cbdcd3; padding: .4rem .1rem; border-radius: 6px;
+    }
+    .architecture li:nth-child(4) { grid-area: 2 / 3; }
+    .architecture li:nth-child(5) { grid-area: 2 / 2; }
+    .architecture li:not(:last-child)::after {
+      content: ""; position: absolute; width: .42rem; height: .42rem;
+      border: solid #40806c; border-width: 1.5px 1.5px 0 0;
+      top: 50%; left: calc(100% + .75rem); transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .architecture li:nth-child(3)::after { top: calc(100% + .75rem); left: 50%; transform: translate(-50%, -50%) rotate(135deg); }
+    .architecture li:nth-child(n+4)::after { left: -.75rem; transform: translate(-50%, -50%) rotate(225deg); }
+    .architecture p {
+      max-width: none; text-align: center; font-weight: 500;
+      border-top: 1px dashed #a9cbbd; margin-top: .85rem; padding-top: .65rem;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .skill-card { transition: border-color .2s, transform .2s; }
+      .skill-card:hover { border-color: #86b09f; transform: translateY(-2px); }
+    }
+    @media (max-width: 940px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-card { grid-column: auto; }
+      .skill-primary, .skill-wide { grid-column: 1 / -1; grid-row: auto; }
+    }
+    @media (max-width: 460px) {
+      .architecture ol { grid-template-columns: 1fr; gap: 1.1rem; }
+      .architecture ol li:nth-child(n) { grid-area: auto; padding: .23rem; }
+      .architecture ol li:not(:last-child)::after {
+        top: calc(100% + .55rem); left: 50%; transform: translate(-50%, -50%) rotate(135deg);
+      }
     }
     @media (max-width: 720px) {
       html { scroll-padding-top: 7rem; }
@@ -108,9 +203,7 @@
       .hero > div { padding-bottom: 0; }
       .portrait { width: min(78%, 280px); justify-self: center; }
       nav .brand { flex-basis: 100%; }
-      .skills-grid, .flow { grid-template-columns: 1fr; }
-      .request-steps, .request-steps li { gap: .25rem; font-size: .8125rem; }
-      .request-steps span { padding-inline: .4rem; }
+      .skills-grid { grid-template-columns: 1fr; }
     }
     .hero h1 span { display: block; color: #236252; }
     #contact { text-align: center; }
@@ -168,68 +261,160 @@
     <section class="about split" id="about" aria-labelledby="about-heading">
       <div>
         <h2 id="about-heading">About</h2>
-        <p>I’m an Information Technology graduate based in Ho Chi Minh City. I like turning business rules into clear, testable code, from reserving inventory to tracking shipments in StockFlow.</p>
+        <p>I’m an Information Technology graduate based in Ho Chi Minh City. I like turning business rules into clear, testable code, from reserving inventory in StockFlow WMS to tracking equipment repairs in FactoryMind.</p>
       </div>
       <div class="education">
         <h3>Education</h3>
         <p>Information Technology · 2026</p>
       </div>
     </section>
-    <section class="section" id="projects" aria-labelledby="stockflow">
-      <p class="eyebrow">Featured project · Warehouse Management</p>
-      <h2 id="stockflow">StockFlow WMS</h2>
-      <p>A warehouse management system for receiving goods, reserving inventory for sales orders, shipping, and tracing stock movements.</p>
-      <ol class="flow" aria-label="Example stock workflow">
-        <li><strong>01 · Receive</strong> Post a receipt for 20 shirts.</li>
-        <li><strong>02 · Reserve</strong> Set aside 3 for an order. 17 are available; 20 are still in the warehouse.</li>
-        <li><strong>03 · Ship</strong> Post the shipment. Physical stock drops to 17.</li>
-      </ol>
-      <p><strong>Stack:</strong> Java, Spring Boot, PostgreSQL, React, TypeScript, Docker, GitHub Actions.</p>
-      <a class="button" href="https://github.com/nguyentandung-dev/stockflow-wms">View Source Code</a>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="github-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.3-2-1-2.5 4-.5 7-2 7-7 0-1.5-.6-3-2-4 0 0 .6-2 0-3L15 3a14 14 0 0 0-6 0L5 1.5c-.6 1 0 3 0 3-1.4 1-2 2.5-2 4 0 5 3 6.5 7 7-.7.5-1 1.5-1 2.5"/>
+        </symbol>
+      </svg>
+      <article class="project" aria-labelledby="stockflow">
+        <div class="project-intro">
+          <div class="eyebrow">Enterprise Software · Warehouse Management</div>
+          <div class="project-title">
+            <h3 id="stockflow">StockFlow WMS</h3>
+            <span>Local demo</span>
+          </div>
+          <p>Manage inventory across warehouses, from purchase receipts to sales orders and shipments.</p>
+        </div>
+        <figure>
+          <a href="img/stockflow.png" aria-label="Open full-size StockFlow WMS screenshot">
+            <img src="img/stockflow.png" width="1280" height="800" alt="StockFlow inventory balances showing physical, reserved and available quantities.">
+          </a>
+          <figcaption>Inventory balances with synthetic test data.</figcaption>
+          <div class="metrics" aria-label="Repository counts at commit 6b16348" role="group">
+            <span><strong>46</strong> Flyway migrations</span>
+            <span><strong>39</strong> Java test files</span>
+            <span><strong>30</strong> E2E spec files</span>
+          </div>
+        </figure>
+        <div class="project-details">
+          <ul class="features">
+            <li>Reserve stock for orders and trace every movement.</li>
+            <li>Restrict access by role and warehouse.</li>
+            <li>Keep stock updates consistent with transactions and concurrency controls.</li>
+            <li>Run automated tests in GitHub Actions.</li>
+          </ul>
+          <ul class="skill-chips" aria-label="StockFlow WMS technology stack">
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>Spring Security</li>
+            <li>PostgreSQL</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Docker</li>
+            <li>Flyway</li>
+            <li>GitHub Actions</li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="https://github.com/nguyentandung-dev/stockflow-wms" aria-label="View Source Code for StockFlow WMS"><svg width="18" height="18" aria-hidden="true"><use href="#github-icon"/></svg>View Source Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="project reverse" aria-labelledby="factorymind">
+        <div class="project-intro">
+          <div class="eyebrow">Industrial Maintenance · AI Copilot</div>
+          <div class="project-title">
+            <h3 id="factorymind">FactoryMind</h3>
+            <span>Local release candidate</span>
+          </div>
+          <p>A maintenance management system for manufacturers to track equipment throughout its lifecycle and coordinate repairs.</p>
+        </div>
+        <figure>
+          <a href="img/factorymind.png" aria-label="Open full-size FactoryMind screenshot">
+            <img src="img/factorymind.png" width="1280" height="800" alt="FactoryMind sign-in screen alongside an interactive industrial press.">
+          </a>
+          <figcaption id="preview-note"><strong>Frontend preview only.</strong> The cloud backend is planned and unavailable in this preview. The local copilot uses deterministic document matching.</figcaption>
+        </figure>
+        <div class="project-details">
+          <ul class="features">
+            <li>Report incidents and prioritize maintenance.</li>
+            <li>Approve and assign work orders, then track repairs and downtime.</li>
+            <li>Use the offline copilot to find answers in approved equipment manuals with page-level citations.</li>
+          </ul>
+          <ul class="skill-chips" aria-label="FactoryMind technology stack">
+            <li>C#</li>
+            <li>.NET 10</li>
+            <li>ASP.NET Core</li>
+            <li>EF Core</li>
+            <li>PostgreSQL</li>
+            <li>pgvector</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Docker</li>
+            <li>GitHub Actions</li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="https://github.com/nguyentandung-dev/factorymind" aria-label="View Source Code for FactoryMind"><svg width="18" height="18" aria-hidden="true"><use href="#github-icon"/></svg>View Source Code</a>
+            <a class="button secondary" href="https://factorymind-two.vercel.app/" aria-describedby="preview-note">UI Preview
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
     <section class="section" id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
+      <h2 id="skills-heading">Technical Skills</h2>
       <div class="skills-grid">
-        <div class="skill-card skill-feature">
+        <div class="skill-card skill-primary">
           <div>
-            <h3>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-              Java Backend
-            </h3>
-            <ul class="skill-chips">
-              <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>REST API</li>
-            </ul>
+            <h3><img src="img/skills/java.svg" alt="">Java 21 Backend</h3>
+            <p class="tools"><img src="img/skills/spring.svg" alt="">Spring Boot &amp; Spring MVC</p>
+            <p>I build RESTful APIs with Spring Security and JWT authentication. Service classes handle business rules, while Spring Data JPA and Hibernate manage persistence.</p>
           </div>
-          <figure>
-            <div class="eyebrow">StockFlow request flow</div>
-            <ol class="request-steps">
-              <li><span>REST API</span></li>
-              <li><span>Spring Boot</span></li>
-              <li><span>PostgreSQL</span></li>
+          <figure class="architecture">
+            <figcaption>Conceptual backend request flow</figcaption>
+            <ol role="list">
+              <li>Client</li>
+              <li>REST API</li>
+              <li>Security</li>
+              <li>Business logic</li>
+              <li>Persistence</li>
+              <li>Database</li>
             </ol>
-            <figcaption>How StockFlow handles a warehouse request.</figcaption>
+            <p><strong>Continuous integration</strong> · GitHub Actions runs automated tests</p>
           </figure>
         </div>
         <div class="skill-card">
-          <h3>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
-            Data
-          </h3>
-          <ul class="skill-chips">
-            <li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>Hibernate</li><li>Flyway</li>
-          </ul>
+          <h3><img src="img/skills/dotnetcore.svg" alt="">.NET Backend</h3>
+          <p><strong>Currently developing</strong> my C# skills with FactoryMind, using .NET 10, ASP.NET Core and Entity Framework Core.</p>
         </div>
         <div class="skill-card">
-          <h3>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-            Testing &amp; Delivery
-          </h3>
-          <ul class="skill-chips">
-            <li>JUnit</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions</li>
-          </ul>
+          <h3><img src="img/skills/postgresql.svg" alt="">Database &amp; Persistence</h3>
+          <p>Relational data modeling with PostgreSQL, MySQL and SQL Server.</p>
+          <p>Flyway for migrations and pgvector for vector storage.</p>
+        </div>
+        <div class="skill-card skill-wide">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Software Architecture</h3>
+          <p>Modular monolith design, object-oriented programming, SOLID principles and design patterns.</p>
+          <p>Role-based access control, transaction management, concurrency control and idempotency.</p>
+        </div>
+        <div class="skill-card">
+          <h3><img src="img/skills/junit.svg" alt="">Testing &amp; Quality</h3>
+          <p>I use <strong>JUnit</strong> to automate business rule checks and <strong>Testcontainers</strong> for integration testing against a real database.</p>
+          <p>Postman for API verification and debugging.</p>
+        </div>
+        <div class="skill-card">
+          <h3><img src="img/skills/docker.svg" alt="">DevOps &amp; Infrastructure</h3>
+          <p class="tools"><img src="img/skills/git.svg" alt="">Git · Maven · GitHub Actions</p>
+          <p>Automated builds and tests in CI. Docker and Docker Compose for local environments, with Nginx and Linux.</p>
+        </div>
+        <div class="skill-card skill-support">
+          <h3><img src="img/skills/react.svg" alt="">Frontend</h3>
+          <p class="tools"><img src="img/skills/typescript.svg" alt="">React · TypeScript · HTML · CSS</p>
+        </div>
+        <div class="skill-card skill-support">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>AI-Assisted Engineering</h3>
+          <p>OpenAI Codex, Claude Code and ChatGPT for debugging and code review.</p>
         </div>
       </div>
-      <p class="other-languages"><strong>Other languages</strong> · SQL and C#</p>
     </section>
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
